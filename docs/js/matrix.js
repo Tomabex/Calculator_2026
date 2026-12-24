@@ -21,15 +21,29 @@ function drawCell(ctx, status, x, y, w, h, night) {
   const color = css(status);
   ctx.fillStyle = color;
   ctx.strokeStyle = color;
+  // Le mode CCD n'a qu'une ligne très haute : il garde ses barres, comme l'original.
+  if (h > 2 * w) {
+    if (night && status === 'readNoise') {
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(x + 1.2, y + 1.2, w - 2.4, h - 2.4);
+    } else if (night && status === 'fewSubs') {
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h / 2, w * 0.18, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    }
+    return;
+  }
+  const radius = Math.min(w, h) / 2 - 0.5;
+  ctx.beginPath();
   if (night && status === 'readNoise') {
     ctx.lineWidth = 1.2;
-    ctx.strokeRect(x + 1.2, y + 1.2, w - 2.4, h - 2.4);
-  } else if (night && status === 'fewSubs') {
-    ctx.beginPath();
-    ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) * 0.18, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(x + w / 2, y + h / 2, radius - 0.6, 0, Math.PI * 2);
+    ctx.stroke();
   } else {
-    ctx.fillRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    ctx.arc(x + w / 2, y + h / 2, night && status === 'fewSubs' ? radius * 0.4 : radius, 0, Math.PI * 2);
+    ctx.fill();
   }
 }
 
