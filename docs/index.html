@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="theme-color" content="#0b0e16">
+  <title>Newthom Calculator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="splash" hidden>
+    <div>
+      <h2>NEWTHOM CALCULATOR</h2>
+      <p>V2.0</p>
+      <p id="splashDate"></p>
+      <small>T. Bexant - mai 2020</small>
+    </div>
+  </div>
+
+  <header>
+    <h1>Newthom <span>Calculator</span></h1>
+    <div class="tools">
+      <button id="install" type="button" data-i18n="install" hidden></button>
+      <button id="lang" type="button"></button>
+      <button id="night" type="button" data-i18n="night" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button type="button" role="tab" data-view="calc" data-i18n="tabCalc"></button>
+    <button type="button" role="tab" data-view="sessions" data-i18n="tabSessions"></button>
+    <button type="button" role="tab" data-view="cameras" data-i18n="tabCameras"></button>
+    <button type="button" role="tab" data-view="help" data-i18n="tabHelp"></button>
+  </nav>
+
+  <main>
+    <section id="view-calc" class="view">
+      <div class="column">
+        <div class="card">
+          <h2 data-i18n="measures"></h2>
+          <div class="row">
+            <div class="segmented" id="sensor">
+              <button type="button" data-sensor="cmos">CMOS</button>
+              <button type="button" data-sensor="ccd">CCD</button>
+            </div>
+            <label class="grow"><span data-i18n="camera"></span><select id="activeCamera"></select></label>
+          </div>
+          <p id="unityNote" class="note"></p>
+          <div id="measureInputs" class="grid"></div>
+          <p id="measureError" class="error" role="alert" data-i18n="invalidMeasures" hidden></p>
+          <button id="save" type="button" class="primary" data-i18n="saveMeasures"></button>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="criteria"></h2>
+          <div id="criteria"></div>
+        </div>
+
+        <details class="card" id="fitCard">
+          <summary data-i18n="regression"></summary>
+          <div id="chart"></div>
+        </details>
+      </div>
+
+      <div class="column">
+        <div class="card">
+          <h2 data-i18n="matrix"></h2>
+          <canvas id="matrix" tabindex="0" role="application"></canvas>
+          <ul id="legend"></ul>
+          <div id="target"></div>
+        </div>
+        <div class="card" id="result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="view-sessions" class="view" hidden>
+      <div class="card wide">
+        <h2 data-i18n="tabSessions"></h2>
+        <div class="row">
+          <button id="export" type="button" data-i18n="exportCsv"></button>
+          <label class="button"><span data-i18n="importCsv"></span><input id="import" type="file" accept=".csv,text/csv" multiple hidden></label>
+        </div>
+        <p id="sessionStatus" class="note" role="status"></p>
+        <ul id="sessionList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="view-cameras" class="view" hidden>
+      <div class="card wide">
+        <h2 data-i18n="tabCameras"></h2>
+        <p class="note" data-i18n="camerasIntro"></p>
+        <ul id="cameraList" class="list"></ul>
+        <form id="cameraForm">
+          <h3 data-i18n="addCamera"></h3>
+          <label><span data-i18n="cameraName"></span><input name="name" required maxlength="60"></label>
+          <label><span data-i18n="gainScale"></span>
+            <select name="scale">
+              <option value="zwo" data-i18n="scaleZwo"></option>
+              <option value="linear" data-i18n="scaleLinear"></option>
+            </select>
+          </label>
+          <label><span data-i18n="unityGain"></span><input name="unityGain" required inputmode="decimal"></label>
+          <button class="primary" data-i18n="add"></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-help" class="view" hidden>
+      <div class="card wide" id="help"></div>
+    </section>
+  </main>
+
+  <dialog id="saveDialog">
+    <form method="dialog" id="saveForm">
+      <h2 data-i18n="saveMeasures"></h2>
+      <label><span data-i18n="telescope"></span><input name="telescope" required maxlength="80"></label>
+      <label><span data-i18n="ratio"></span><input name="F/D" maxlength="20"></label>
+      <label><span data-i18n="filter"></span><input name="filtre" maxlength="40"></label>
+      <label><span data-i18n="camera"></span><input name="camera" required maxlength="60"></label>
+      <label><span data-i18n="gainUsed"></span><input name="gain" maxlength="20"></label>
+      <div class="row end">
+        <button type="submit" value="cancel" formnovalidate data-i18n="cancel"></button>
+        <button type="submit" value="ok" class="primary" data-i18n="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
